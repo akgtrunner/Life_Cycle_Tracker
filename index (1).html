@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Life — Live</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SETUP MODAL -->
+<div id="setup-modal">
+  <div class="modal-box">
+    <h2>Enter Your Details</h2>
+    <p>To calculate what percentage of your life has passed, we need to know when you were born.</p>
+    <label>Date of Birth</label>
+    <input type="date" id="dob-input" />
+    <label>Expected Lifespan</label>
+    <select id="lifespan-input">
+      <option value="70">70 years (global average)</option>
+      <option value="75" selected>75 years</option>
+      <option value="80">80 years</option>
+      <option value="85">85 years (optimistic)</option>
+      <option value="90">90 years</option>
+      <option value="100">100 years (centenarian)</option>
+    </select>
+    <label>Your Name</label>
+    <input type="text" id="name-input" placeholder="e.g. Aman" />
+    <button class="btn-start" onclick="startLife()">Begin Tracking →</button>
+  </div>
+</div>
+
+<div class="wrapper">
+  <header>
+    <div class="eyebrow">Memento Mori — Live Life Tracker</div>
+    <h1>The <em>Life</em> Clock</h1>
+    <div class="sub" id="header-name">Every second counts.</div>
+  </header>
+
+  <!-- LIVE CLOCK -->
+  <div class="clock-strip" id="live-clock">—</div>
+  <div class="date-strip" id="live-date">—</div>
+
+  <!-- RING + PERCENT HERO -->
+  <div class="life-percent-hero">
+    <div class="percent-ring-wrap">
+      <svg class="percent-ring" width="240" height="240" viewBox="0 0 240 240">
+        <circle class="ring-track" cx="120" cy="120" r="108"/>
+        <circle class="ring-fill" id="ring-fill" cx="120" cy="120" r="108"
+          stroke-dasharray="678.58"
+          stroke-dashoffset="678.58"/>
+      </svg>
+      <div class="percent-label">
+        <div class="pct-number" id="big-pct">0.00%</div>
+        <div class="pct-sub">of life lived</div>
+      </div>
+    </div>
+    <div class="hero-caption" id="hero-caption">Loading your data…</div>
+  </div>
+
+  <!-- PROGRESS BARS -->
+  <div class="section-title">Time progress</div>
+  <div class="progress-rows">
+    <div class="progress-row">
+      <span class="progress-row-label">Year</span>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="bar-year" style="width:0%"></div></div>
+      <span class="progress-row-pct" id="pct-year">0.00%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-row-label">Month</span>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="bar-month" style="width:0%"></div></div>
+      <span class="progress-row-pct" id="pct-month">0.00%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-row-label">Week</span>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="bar-week" style="width:0%"></div></div>
+      <span class="progress-row-pct" id="pct-week">0.00%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-row-label">Day</span>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="bar-day" style="width:0%"></div></div>
+      <span class="progress-row-pct" id="pct-day">0.00%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-row-label">Hour</span>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="bar-hour" style="width:0%"></div></div>
+      <span class="progress-row-pct" id="pct-hour">0.00%</span>
+    </div>
+    <div class="progress-row">
+      <span class="progress-row-label">Minute</span>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="bar-min" style="width:0%"></div></div>
+      <span class="progress-row-pct" id="pct-min">0.00%</span>
+    </div>
+  </div>
+
+  <!-- LIFE IN YEARS GRID -->
+  <div class="section-title">Your life in years</div>
+  <div class="year-grid" id="year-grid"></div>
+  <div class="legend">
+    Each dot = 1 year &nbsp;·&nbsp;
+    <span class="legend-lived">■</span> lived &nbsp;·&nbsp;
+    <span class="legend-unlived"></span> ahead
+  </div>
+
+  <!-- LIVE TICKER STATS -->
+  <div class="section-title">Live counters</div>
+  <div class="ticker-grid">
+    <div class="ticker-cell">
+      <div class="ticker-cell-label">Seconds lived</div>
+      <div class="ticker-cell-val" id="t-seconds">—</div>
+    </div>
+    <div class="ticker-cell">
+      <div class="ticker-cell-label">Minutes lived</div>
+      <div class="ticker-cell-val" id="t-minutes">—</div>
+    </div>
+    <div class="ticker-cell">
+      <div class="ticker-cell-label">Hours lived</div>
+      <div class="ticker-cell-val" id="t-hours">—</div>
+    </div>
+    <div class="ticker-cell">
+      <div class="ticker-cell-label">Days lived</div>
+      <div class="ticker-cell-val" id="t-days">—</div>
+    </div>
+    <div class="ticker-cell">
+      <div class="ticker-cell-label">Weeks lived</div>
+      <div class="ticker-cell-val" id="t-weeks">—</div>
+    </div>
+    <div class="ticker-cell">
+      <div class="ticker-cell-label">Months lived</div>
+      <div class="ticker-cell-val" id="t-months">—</div>
+    </div>
+  </div>
+
+  <!-- MILESTONE STATS -->
+  <div class="section-title">Key stats</div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Age</div>
+      <div class="stat-value" id="s-age">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Days until birthday</div>
+      <div class="stat-value ticker" id="s-bday">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Years remaining</div>
+      <div class="stat-value danger-val" id="s-remaining">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Sunrises seen</div>
+      <div class="stat-value ticker" id="s-sunrises">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Heartbeats</div>
+      <div class="stat-value ticker" id="s-heartbeats">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Breaths taken</div>
+      <div class="stat-value ticker" id="s-breaths">—</div>
+    </div>
+  </div>
+
+  <div class="quote-block" id="daily-quote">
+    "The impediment to action advances action. What stands in the way becomes the way." — Marcus Aurelius
+  </div>
+
+  <button class="reset-btn" onclick="resetLife()">↩ Change details</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
